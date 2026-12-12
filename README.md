@@ -49,7 +49,7 @@ The pipeline builds `data/olist.duckdb`. Training persists the three models loca
 
 Without a server-side `GEMINI_API_KEY`, the app uses a local keyword grammar and a calculated brief. Local questions support one grouping, year, two-letter buyer state codes and segment keywords. Unsupported phrasing may be misunderstood. Always inspect the SQL. The assistant does not inherit the dashboard filters.
 
-For Gemini, set `GEMINI_API_KEY` in the server environment or Vercel Production environment and redeploy. Optionally set `GEMINI_MODEL` (default `gemini-2.5-flash`). Keep keys out of Git and client code. When enabled, questions, metric definitions and brief inputs are sent to Google. Configure usage limits before exposing a paid key to public traffic.
+For Gemini, set `GEMINI_API_KEY` in the server environment or Vercel Production environment and redeploy. Optionally set `GEMINI_MODEL` (default `gemini-3.1-flash-lite`). Keep keys out of Git and client code. When enabled, questions, metric definitions and brief inputs are sent to Google. Configure usage limits before exposing a paid key to public traffic.
 
 Gemini returns a structured query plan. The compiler selects trusted SQL expressions and allowed dimensions from YAML and executes read-only DuckDB queries with external access disabled. Model-provided SQL text is never executed. The audit log is scoped to the current session, not a central persistent store.
 

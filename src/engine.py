@@ -3,6 +3,7 @@
 import os, json, re, time, urllib.request
 from pathlib import Path
 import duckdb, yaml
+import urllib.error
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = yaml.safe_load((ROOT / "src/metrics.yaml").read_text())
@@ -53,7 +54,37 @@ def kpi(keys):
 
 
 def gemini(prompt):
-    model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+    # Only retry retired model names. Never log request bodies, keys or provider error text.
+    candidates = (
+        [os.environ["GEMINI_MODEL"]]
+        if os.getenv("GEMINI_MODEL")
+        else ["gemini-3.1-flash-lite", "gemini-3-flash-preview"]
+    )
+    for model in candidates:
+        try:
+            return generate(prompt, model)
+        except urllib.error.HTTPError as exc:
+            reason = "UNKNOWN"
+            try:
+                error = json.loads(exc.read()).get("error", {})
+                reason = next(
+                    (d["reason"] for d in error.get("details", []) if "reason" in d),
+                    error.get("status", reason),
+                )
+            except Exception:
+                pass
+            if not isinstance(reason, str) or not re.fullmatch("[A-Z_]{1,60}", reason):
+                reason = "UNKNOWN"
+            print(f"Gemini response {exc.code} {reason} {model}", flush=True)
+            if exc.code != 404:
+                raise
+        except Exception as exc:
+            print(f"Gemini response {type(exc).__name__} {model}", flush=True)
+            raise
+    raise ValueError("No supported model available")
+
+
+def generate(prompt, model):
     request = urllib.request.Request(
         "https://generativelanguage.googleapis.com/v1beta/models/"
         + model
