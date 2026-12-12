@@ -1,0 +1,9 @@
+.env*
+.streamlit/secrets.toml
+data/raw/
+*.duckdb*
+models/*.pkl
+__pycache__/
+.venv/
+.vercel/
+*.csv
