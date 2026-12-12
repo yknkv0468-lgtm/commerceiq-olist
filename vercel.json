@@ -1,1 +1,1 @@
-{"functions":{"api/pulse.py":{"includeFiles":"{src/metrics.yaml,data/**}","maxDuration":30}}}
+{"framework":"fastapi","functions":{"index.py":{"includeFiles":"{src/**,data/**,public/**}","maxDuration":30}}}
