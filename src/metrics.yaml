@@ -1,0 +1,28 @@
+grain: One order. Customer measures count distinct surrogate customer keys. Dates are purchase dates.
+source: fct_orders f JOIN dim_customers c USING (customer_key)
+dimensions:
+  month: strftime(order_date,'%Y-%m')
+  day: order_date
+  year: year(order_date)
+  category: category
+  customer_state: f.customer_state
+  seller_state: seller_state
+  segment: rfm_segment
+  payment: payment_type
+  status: order_status
+metrics:
+  revenue: [Net revenue proxy, "sum(if(order_status='delivered',total_order_value,0))", Delivered item value in BRL excluding freight. Marketplace earnings are unavailable.]
+  orders: [Total orders, "count(*)", All orders including cancellations.]
+  delivered: [Delivered orders, "count(*) filter(where order_status='delivered')", Orders marked delivered.]
+  aov: [Average order value, "avg(total_order_value) filter(where order_status='delivered')", Mean delivered item value per order in BRL.]
+  customers: [Customers, "count(distinct customer_key)", Unique buyers placing orders.]
+  repeat_rate: [Repeat purchase %, "100.0*count(distinct customer_key) filter(where is_repeat_customer)/count(distinct customer_key)", Buyers in the selection with multiple lifetime deliveries.]
+  late_rate: [SLA breach %, "100*avg(is_late_delivery)", Share of dated delivered orders arriving after the promised day.]
+  cancellation_rate: [Cancellation %, "100*avg((order_status='canceled')::int)", Canceled share of all orders.]
+  reviews: [Review score, "avg(review_score)", Average per reviewed order out of five.]
+  high_risk: [High-risk share %, "100*avg((late_risk_score>=0.15)::int)", Share of scored orders at or above 15% predicted late risk.]
+  delay: [Mean delay, "avg(delay_days)", Days past promise per delivery including zero for on-time.]
+  duration: [Delivery time, "avg(delivery_days)", Days between purchase and delivery.]
+  freight: [Total freight, "sum(freight)", Recorded freight charges across all orders in BRL.]
+  late_count: [Late orders, "sum(is_late_delivery)", Orders delivered after the promised date.]
+  risk: [Predicted risk %, "100*avg(late_risk_score)", Mean model score for eligible orders.]

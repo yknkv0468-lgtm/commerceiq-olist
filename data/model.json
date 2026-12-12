@@ -1,0 +1,37 @@
+{
+  "roc_auc": 0.7022630106263303,
+  "average_precision": 0.09906509974833609,
+  "prevalence": 0.04401016220441665,
+  "training": 68304,
+  "testing": 25585,
+  "coefficients": {
+    "promise": -0.496,
+    "customer_state_SP": -0.41,
+    "customer_state_RJ": 0.276,
+    "customer_state_BA": 0.167,
+    "customer_state_CE": 0.14,
+    "customer_state_MA": 0.133
+  },
+  "clusters": {
+    "Loyal": {
+      "recency": 114.19,
+      "frequency": 1.0,
+      "monetary": 115.06
+    },
+    "At-Risk": {
+      "recency": 353.44,
+      "frequency": 1.0,
+      "monetary": 44.12
+    },
+    "Champions": {
+      "recency": 268.68,
+      "frequency": 2.11,
+      "monetary": 260.05
+    },
+    "One-Time": {
+      "recency": 349.9,
+      "frequency": 1.0,
+      "monetary": 247.2
+    }
+  }
+}

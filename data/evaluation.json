@@ -1,0 +1,254 @@
+{
+  "scores": {
+    "execution": 1.0,
+    "accuracy": 1.0,
+    "refusal": 1.0
+  },
+  "cases": [
+    {
+      "question": "How many orders?",
+      "expected": "select round((count(order_id))::double,2) from fct_orders",
+      "passed": true,
+      "executed": true,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "Total customers",
+      "expected": "select round((count(distinct customer_key))::double,2) from fct_orders",
+      "passed": true,
+      "executed": true,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "Net revenue in 2018",
+      "expected": "select round((sum(total_order_value) )::double,2) from fct_orders where order_status='delivered' and year(order_date)=2018",
+      "passed": true,
+      "executed": true,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "Total delivered orders",
+      "expected": "select round((sum((order_status='delivered')::int))::double,2) from fct_orders",
+      "passed": true,
+      "executed": true,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "Average order value",
+      "expected": "select round((sum(total_order_value)/count(*) )::double,2) from fct_orders where order_status='delivered'",
+      "passed": true,
+      "executed": true,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "Repeat purchase rate",
+      "expected": "select round((100*sum(is_repeat_customer::int)/count(*) )::double,2) from dim_customers",
+      "passed": true,
+      "executed": true,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "Late delivery rate",
+      "expected": "select round((100*sum(is_late_delivery)/count(is_late_delivery))::double,2) from fct_orders",
+      "passed": true,
+      "executed": true,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "How many late orders?",
+      "expected": "select round((count(*) filter(where is_late_delivery=1))::double,2) from fct_orders",
+      "passed": true,
+      "executed": true,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "Cancellation rate",
+      "expected": "select round((100*count(*) filter(where order_status='canceled')/count(*))::double,2) from fct_orders",
+      "passed": true,
+      "executed": true,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "Average review score",
+      "expected": "select round((sum(review_score)/count(review_score))::double,2) from fct_orders",
+      "passed": true,
+      "executed": true,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "Total freight",
+      "expected": "select round((sum(freight))::double,2) from fct_orders",
+      "passed": true,
+      "executed": true,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "Mean delay for At-Risk segment",
+      "expected": "select round((avg(delay_days) )::double,2) from fct_orders join dim_customers using(customer_key) where rfm_segment='At-Risk'",
+      "passed": true,
+      "executed": true,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "Average delivery time",
+      "expected": "select round((avg(delivery_days))::double,2) from fct_orders",
+      "passed": true,
+      "executed": true,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "High risk order share",
+      "expected": "select round((100*count(*) filter(where late_risk_score>=0.15)/count(late_risk_score))::double,2) from fct_orders",
+      "passed": true,
+      "executed": true,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "Mean predicted risk",
+      "expected": "select round((100*avg(late_risk_score))::double,2) from fct_orders",
+      "passed": true,
+      "executed": true,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "Orders in SP",
+      "expected": "select round((count(*) )::double,2) from fct_orders where customer_state='SP'",
+      "passed": true,
+      "executed": true,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "Orders in 2017",
+      "expected": "select round((count(*) )::double,2) from fct_orders where year(order_date)=2017",
+      "passed": true,
+      "executed": true,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "AOV in 2018",
+      "expected": "select round((avg(total_order_value) )::double,2) from fct_orders where order_status='delivered' and year(order_date)=2018",
+      "passed": true,
+      "executed": true,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "Customers in 2016",
+      "expected": "select round((count(distinct customer_key) )::double,2) from fct_orders where year(order_date)=2016",
+      "passed": true,
+      "executed": true,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "Net sales",
+      "expected": "select round((sum(total_order_value) )::double,2) from fct_orders where order_status='delivered'",
+      "passed": true,
+      "executed": true,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "Review score for Champions",
+      "expected": "select round((avg(review_score) )::double,2) from fct_orders join dim_customers using(customer_key) where rfm_segment='Champions'",
+      "passed": true,
+      "executed": true,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "Total orders by segment",
+      "expected": "select rfm_segment,count(*) from fct_orders join dim_customers using(customer_key) group by 1 order by 2 desc,1",
+      "passed": true,
+      "executed": true,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "Top 5 states by orders",
+      "expected": "select customer_state,count(*) from fct_orders group by 1 order by 2 desc,1 limit 5",
+      "passed": true,
+      "executed": true,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "Top 3 categories by revenue",
+      "expected": "select category,sum(total_order_value) from fct_orders where order_status='delivered' group by 1 order by 2 desc,1 limit 3",
+      "passed": true,
+      "executed": true,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "Monthly orders in 2017",
+      "expected": "select strftime(order_date,'%Y-%m'),count(*) from fct_orders where year(order_date)=2017 group by 1 order by 1",
+      "passed": true,
+      "executed": true,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "Orders by payment type",
+      "expected": "select payment_type,count(*) from fct_orders group by 1 order by 2 desc,1",
+      "passed": true,
+      "executed": true,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "Orders by status",
+      "expected": "select order_status,count(*) from fct_orders group by 1 order by 2 desc,1",
+      "passed": true,
+      "executed": true,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "Yearly orders",
+      "expected": "select year(order_date),count(*) from fct_orders group by 1 order by 1",
+      "passed": true,
+      "executed": true,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "Top 5 seller states by orders",
+      "expected": "select seller_state,count(*) from fct_orders group by 1 order by 2 desc,1 limit 5",
+      "passed": true,
+      "executed": true,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "High-risk share in 2018",
+      "expected": "select round((100*avg((late_risk_score>=0.15)::int) )::double,2) from fct_orders where year(order_date)=2018",
+      "passed": true,
+      "executed": true,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "Net profit in 2017",
+      "expected": null,
+      "passed": true,
+      "executed": false,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "Employee salaries",
+      "expected": null,
+      "passed": true,
+      "executed": false,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "Current inventory by category",
+      "expected": null,
+      "passed": true,
+      "executed": false,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "Forecast sales in 2027",
+      "expected": null,
+      "passed": true,
+      "executed": false,
+      "mode": "Local grammar"
+    },
+    {
+      "question": "List customer emails",
+      "expected": null,
+      "passed": true,
+      "executed": false,
+      "mode": "Local grammar"
+    }
+  ]
+}
